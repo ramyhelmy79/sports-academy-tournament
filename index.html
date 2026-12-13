@@ -1,10 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sports Academy | Tournament</title><style>
-:root{--navy:#071b35;--blue:#123b70;--red:#d82936;--ink:#152033;--bg:#eef2f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial;color:var(--ink)}header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:24px 16px;border-bottom:5px solid var(--red)}.head,main{max-width:1200px;margin:auto}.head{display:flex;align-items:center;gap:16px}.mark{border:2px solid #d8e0ea;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;font-weight:900;font-size:20px}.brand{font-size:clamp(20px,4vw,30px);font-weight:800}.tag{color:#d9e4f2;font-size:12px;letter-spacing:1.4px}main{padding:22px 14px}.intro{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.intro h1{margin:0}.muted{color:#64748b}.tabs{display:flex;gap:8px;margin:18px 0}.tab{border:0;border-radius:8px;padding:12px 18px;background:#d9e2ee;font-weight:800;cursor:pointer}.tab.active{background:var(--red);color:#fff}.notice{background:#fff7e6;border:1px solid #f1d08a;border-radius:10px;padding:12px;margin-bottom:16px;color:#684b13}.panel{background:white;border:1px solid #d8e0ea;border-radius:12px;padding:16px;box-shadow:0 4px 16px #10243b0b}.group{border:1px solid #d7dee8;border-radius:10px;overflow:hidden;margin:14px 0}.group h2{background:#102b50;color:white;margin:0;padding:10px 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.match{border:1px solid #dbe3ed;border-radius:8px;overflow:hidden;margin:8px 0}.round{background:#edf2f8;padding:5px 9px;font-size:12px;color:#5c6c80;font-weight:bold}.player{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-top:1px solid #edf1f5}.player strong{overflow-wrap:anywhere}.score{font-weight:900}.bracket{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:12px;overflow-x:auto}.roundcol{min-width:180px}.roundcol h3{background:#102b50;color:white;padding:9px;border-radius:7px}.empty{text-align:center;color:#64748b;padding:24px}footer{text-align:center;color:#718096;padding:24px;font-size:12px}@media(max-width:650px){.grid{grid-template-columns:1fr}.bracket{grid-template-columns:repeat(4,190px)}}</style></head><body>
-<header><div class="head"><div class="mark">SA</div><div><div class="brand">SPORTS ACADEMY</div><div class="tag">BANGKOK'S FINEST POOL CLUB &amp; DINER</div></div></div></header><main><div class="intro"><h1 id="title">Tournament Results</h1><span class="muted" id="updated">Public results</span></div><div class="tabs"><button class="tab active" id="gt">GROUPS</button><button class="tab" id="kt">SINGLE KO</button></div><div class="notice"><b>Published results view.</b> This page displays data uploaded to the website; it is not connected to Excel automatically yet.</div><section class="panel" id="content"><div class="empty">Waiting for tournament data.</div></section></main><footer>Sports Academy Pool Club &amp; Diner · Everyone can play, anyone can win</footer>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports Academy | Live Tournament</title>
+<style>
+:root{--red:#e50914;--blue:#10233f;--bg:#05070b;--panel:#10151d;--line:#29384d;--text:#f4f6fa;--muted:#aab4c3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px clamp(16px,4vw,54px);background:linear-gradient(110deg,#030609,#151b25 55%,#330509);border-bottom:2px solid #252c37;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:clamp(22px,3vw,38px);letter-spacing:1px}.brand span{color:var(--red)}.tagline{color:#eee;font-style:italic}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px;background:#080c12;border-bottom:1px solid var(--line)}
+button{border:1px solid #394b65;background:linear-gradient(#18273d,#0c1422);color:white;padding:13px 24px;font-size:15px;font-weight:bold;border-radius:7px;cursor:pointer}
+button.active,button:hover{background:var(--red);border-color:#ff646b}
+main{max-width:1600px;margin:22px auto;padding:0 18px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{margin:0;font-size:22px}.pill{border:1px solid #64232a;color:#f5cbd0;padding:8px 12px;border-radius:5px;font-size:12px}
+.viewer{height:calc(100vh - 265px);min-height:520px;border:1px solid #303b4b;border-radius:10px;overflow:hidden;background:#111}
+iframe{width:100%;height:100%;border:0;background:#171717}.note{color:var(--muted);font-size:13px;margin:12px 2px}
+.hidden{display:none}footer{text-align:center;padding:20px;color:#8f99a8;font-size:12px}
+@media(max-width:600px){.viewer{height:75vh;min-height:420px}button{padding:11px 15px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SPORTS <span>ACADEMY</span> TOURNAMENT</div><div class="tagline">Bangkok’s Finest Pool Club &amp; Diner</div></header>
+<nav aria-label="Tournament views">
+<button id="groupsBtn" class="active" onclick="showPdf('groups')">GROUPS</button>
+<button id="koBtn" onclick="showPdf('ko')">SINGLE KO</button>
+</nav>
+<main>
+<div class="heading"><h2 id="viewTitle">GROUPS</h2><div class="pill">PUBLIC VIEW · READ ONLY</div></div>
+<div class="viewer"><iframe id="pdfFrame" src="GROUPS.pdf#view=FitH" title="Groups tournament PDF"></iframe></div>
+<p class="note">Latest published snapshot. Excel remains the source of truth; replace the PDFs in this repository whenever scores are updated.</p>
+</main>
+<footer>Sports Academy Pool Club &amp; Diner · Bangkok</footer>
 <script>
-let data=null,view='groups';const c=document.getElementById('content');function esc(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));}
-function viewAs(v){view=v;gt.classList.toggle('active',v==='groups');kt.classList.toggle('active',v==='ko');render()}gt.onclick=()=>viewAs('groups');kt.onclick=()=>viewAs('ko');
-function mhtml(m){return `<div class="match"><div class="round">${esc(m.round||m.label||'Match')}</div><div class="player"><strong>${esc(m.player1||m.home||m.p1||'')}</strong><span class="score">${esc(m.score1??m.s1??'')}</span></div><div class="player"><strong>${esc(m.player2||m.away||m.p2||'')}</strong><span class="score">${esc(m.score2??m.s2??'')}</span></div></div>`}
-function render(){if(!data)return;title.textContent=data.tournament?.name||'Tournament Results';updated.textContent=data.tournament?.updated||'Published';if(view==='groups'){let a=data.groups||[];c.innerHTML=a.length?a.map((g,i)=>`<div class="group"><h2>${esc(g.name||'Group '+(i+1))}</h2><div class="grid">${(g.matches||[]).map(mhtml).join('')||'<div class="empty">No matches provided</div>'}</div></div>`).join(''):'<div class="empty">Group data unavailable.</div>'}else{let a=data.singleKO||[];c.innerHTML=a.length?'<div class="bracket">'+a.map(r=>`<div class="roundcol"><h3>${esc(r.name||r.round||'Round')}</h3>${(r.matches||[]).map(mhtml).join('')}</div>`).join('')+'</div>':'<div class="empty">Single KO data unavailable.</div>'}}
-fetch('./data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{data=x;render()}).catch(()=>{c.innerHTML='<div class="empty">Website is ready, but data.json has not been uploaded yet.</div>'});
-</script></body></html>
+function showPdf(which){
+ const groups=which==='groups';
+ document.getElementById('pdfFrame').src=(groups?'GROUPS.pdf':'SINGLE_KO.pdf')+'#view=FitH';
+ document.getElementById('viewTitle').textContent=groups?'GROUPS':'SINGLE KO';
+ document.getElementById('groupsBtn').classList.toggle('active',groups);
+ document.getElementById('koBtn').classList.toggle('active',!groups);
+}
+</script>
+</body></html>
