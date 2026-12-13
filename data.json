@@ -1,0 +1,5 @@
+{
+ "tournament":{"name":"Sports Academy Tournament","updated":"Publish timestamp"},
+ "groups":[{"name":"Group A","matches":[]},{"name":"Group B","matches":[]},{"name":"Group C","matches":[]},{"name":"Group D","matches":[]}],
+ "singleKO":[{"name":"Round of 16","matches":[]},{"name":"Quarter-finals","matches":[]},{"name":"Semi-finals","matches":[]},{"name":"Final","matches":[]}]
+}
